@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfólio — Leandra Cardoso Nogueira | Engenharia de Computação</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            bgBase: '#050806',
+            bgSurface: '#0b110d',
+            bgElevated: '#101813',
+            accent: '#10b981',
+            accentBright: '#34d399',
+            accentDark: '#064e3b',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-bgBase text-zinc-100 antialiased selection:bg-emerald-500/30 selection:text-emerald-200 relative overflow-x-hidden">
+  <!-- Fundo sutil em grade e brilho esmeralda -->
+  <div class="pointer-events-none fixed inset-0 bg-grid-pattern opacity-45 z-0"></div>
+  <div class="pointer-events-none fixed -top-40 left-1/2 -translate-x-1/2 w-[680px] h-[360px] rounded-full bg-emerald-500/10 blur-[130px] z-0"></div>
+
+  <!-- Cabeçalho / Navegação -->
+  <header class="sticky top-0 z-40 border-b border-emerald-950/80 bg-bgBase/85 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#topo" class="flex items-center gap-2.5 group shrink-0">
+        <span class="w-9 h-9 rounded-lg bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center font-mono text-sm font-bold text-emerald-400 group-hover:bg-emerald-500/25 transition">
+          LC
+        </span>
+        <span class="font-semibold tracking-tight text-white">
+          Leandra<span class="text-emerald-400">.dev</span>
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm text-zinc-400">
+        <a href="#sobre" class="hover:text-emerald-400 transition">Sobre</a>
+        <a href="#formacao" class="hover:text-emerald-400 transition">Educação</a>
+        <a href="#projetos" class="hover:text-emerald-400 transition">Projetos</a>
+        <a href="#habilidades" class="hover:text-emerald-400 transition">Habilidades</a>
+        <a href="#contato" class="hover:text-emerald-400 transition">Contato</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button
+          id="openResumeBtn"
+          type="button"
+          class="inline-flex items-center gap-2 whitespace-nowrap px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/25 hover:text-white transition cursor-pointer"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span>Currículo PDF</span>
+        </button>
+
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Abrir menu"
+          class="md:hidden p-2 rounded-lg border border-emerald-900/70 bg-bgSurface text-zinc-300 hover:text-emerald-400"
+        >
+          <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-emerald-950/80 bg-bgSurface px-4 py-3 space-y-2 text-sm">
+      <a href="#sobre" class="mobile-nav-link block py-1.5 text-zinc-300 hover:text-emerald-400">Sobre</a>
+      <a href="#formacao" class="mobile-nav-link block py-1.5 text-zinc-300 hover:text-emerald-400">Educação</a>
+      <a href="#projetos" class="mobile-nav-link block py-1.5 text-zinc-300 hover:text-emerald-400">Projetos</a>
+      <a href="#habilidades" class="mobile-nav-link block py-1.5 text-zinc-300 hover:text-emerald-400">Habilidades</a>
+      <a href="#contato" class="mobile-nav-link block py-1.5 text-zinc-300 hover:text-emerald-400">Contato</a>
+    </div>
+  </header>
+
+  <main id="topo" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
+    <!-- HERO -->
+    <section class="py-12 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-medium">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Em busca da 1ª oportunidade de estágio
+        </div>
+
+        <div class="space-y-3">
+          <p class="font-mono text-xs sm:text-sm text-emerald-400 tracking-wide">
+            Engenharia de Computação · 2º Período
+          </p>
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.12]">
+            Leandra Cardoso <span class="text-emerald-400">Nogueira</span>
+          </h1>
+          <p class="text-zinc-400 text-base sm:text-lg leading-relaxed max-w-2xl">
+            Estudante de Engenharia de Computação com base em <strong class="text-zinc-200 font-medium">JavaScript, HTML, CSS e SQL</strong>, construindo aplicações web interativas, projetos acadêmicos e soluções práticas com foco em aprendizado contínuo.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a
+            href="#projetos"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold text-sm transition shadow-lg shadow-emerald-500/20"
+          >
+            Ver projetos
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+          <a
+            href="https://www.linkedin.com/in/leandra-cardoso-nogueira-237923213"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-bgSurface hover:bg-bgElevated text-zinc-200 border border-emerald-900/80 hover:border-emerald-500/40 font-medium text-sm transition"
+          >
+            <svg class="w-4 h-4 text-emerald-400" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" />
+            </svg>
+            LinkedIn
+          </a>
+          <a
+            href="https://github.com/leandra2002cardoso-source"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-bgSurface hover:bg-bgElevated text-zinc-200 border border-emerald-900/80 hover:border-emerald-500/40 font-medium text-sm transition"
+          >
+            <svg class="w-4 h-4 text-emerald-400" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z" />
+            </svg>
+            GitHub
+          </a>
+        </div>
+
+        <!-- Destaques rápidos -->
+        <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-4 border-t border-emerald-950/90 max-w-xl">
+          <div>
+            <p class="text-xl sm:text-2xl font-bold text-white">2º Período</p>
+            <p class="text-xs text-zinc-400">Eng. de Computação</p>
+          </div>
+          <div>
+            <p class="text-xl sm:text-2xl font-bold text-emerald-400">3 Projetos</p>
+            <p class="text-xs text-zinc-400">Web &amp; Estudos</p>
+          </div>
+          <div>
+            <p class="text-xl sm:text-2xl font-bold text-white">Rio de Janeiro</p>
+            <p class="text-xs text-zinc-400">Campo Grande · RJ</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Foto principal da Leandra -->
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="relative w-full max-w-[360px]">
+          <div class="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-emerald-500/25 via-emerald-400/10 to-transparent blur-xl"></div>
+          <div class="relative rounded-3xl overflow-hidden border border-emerald-500/35 bg-bgSurface shadow-2xl">
+            <div class="w-full min-h-[380px] aspect-[4/5] bg-bgElevated overflow-hidden">
+              <img
+                src="Leandra.jpeg"
+                alt="Leandra Cardoso Nogueira"
+                class="w-full h-full object-cover object-top"
+              />
+            </div>
+            <div class="p-4 bg-bgSurface/95 border-t border-emerald-950/90 flex items-center justify-between gap-2">
+              <div>
+                <p class="text-sm font-semibold text-white">Leandra Cardoso</p>
+                <p class="text-xs text-emerald-400 font-mono">Campo Grande, RJ</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">
+                JS · HTML · CSS · SQL
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE MIM -->
+    <section id="sobre" class="py-14 border-t border-emerald-950/80 scroll-mt-16">
+      <div class="space-y-3 mb-8">
+        <span class="font-mono text-xs uppercase tracking-wider text-emerald-400">Sobre mim</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">Início de trajetória com foco em evolução constante</h2>
+      </div>
+
+      <div class="rounded-2xl bg-bgSurface border border-emerald-950/90 p-6 sm:p-8 space-y-6">
+        <p class="text-zinc-300 leading-relaxed text-base">
+          Sou estudante de <strong class="text-white font-semibold">Engenharia de Computação</strong> na Universidade Estácio de Sá (Maracanã), atualmente no 2º período. Venho desenvolvendo conhecimentos em <strong class="text-emerald-300 font-medium">JavaScript, HTML, CSS e SQL</strong> por meio de estudos próprios e disciplinas iniciais do curso.
+        </p>
+        <p class="text-zinc-400 leading-relaxed text-sm sm:text-base">
+          Estou em busca da minha <strong class="text-zinc-200 font-medium">primeira oportunidade de estágio</strong>. Sei que estou no começo da minha caminhada profissional e que minha experiência prática ainda é inicial, mas tenho muita disposição para aprender, assumir desafios, colaborar com a equipe e evoluir na área de tecnologia.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+          <div class="p-4 rounded-xl bg-bgElevated border border-emerald-950/80">
+            <h3 class="text-sm font-semibold text-emerald-400 mb-1">Base Web &amp; Lógica</h3>
+            <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+              Construção de interfaces responsivas e interativas utilizando HTML, CSS e JavaScript.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-bgElevated border border-emerald-950/80">
+            <h3 class="text-sm font-semibold text-emerald-400 mb-1">Dados &amp; Organização</h3>
+            <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+              Noções de SQL, versionamento com GitHub e organização de documentação em LaTeX e Office.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-bgElevated border border-emerald-950/80">
+            <h3 class="text-sm font-semibold text-emerald-400 mb-1">Vontade de Aprender</h3>
+            <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+              Comprometimento para absorver boas práticas, resolver problemas do dia a dia e crescer na área.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCAÇÃO -->
+    <section id="formacao" class="py-14 border-t border-emerald-950/80 scroll-mt-16">
+      <div class="space-y-3 mb-8">
+        <span class="font-mono text-xs uppercase tracking-wider text-emerald-400">Educação</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">Formação Acadêmica</h2>
+      </div>
+
+      <div class="rounded-2xl bg-bgSurface border border-emerald-950/90 p-6 sm:p-7 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="px-2.5 py-0.5 rounded-md text-xs font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+              Presencial · 2º Período
+            </span>
+            <span class="text-xs font-mono text-zinc-400">2026 – 2031</span>
+          </div>
+          <h3 class="text-lg sm:text-xl font-bold text-white pt-1">
+            Engenharia de Computação
+          </h3>
+          <p class="text-sm text-emerald-400 font-medium">
+            Universidade Estácio de Sá — Campus Maracanã
+          </p>
+          <p class="text-xs sm:text-sm text-zinc-400 pt-1">
+            Formação em andamento com foco nos fundamentos da computação, lógica, programação e desenvolvimento de software.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJETOS -->
+    <section id="projetos" class="py-14 border-t border-emerald-950/80 scroll-mt-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div class="space-y-2">
+          <span class="font-mono text-xs uppercase tracking-wider text-emerald-400">Projetos</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white">Projetos desenvolvidos</h2>
+        </div>
+
+        <div class="flex flex-wrap gap-2" id="projectFilters">
+          <button type="button" data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-medium bg-emerald-500 text-zinc-950 transition cursor-pointer">
+            Todos (3)
+          </button>
+          <button type="button" data-filter="acadêmico" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-bgSurface text-zinc-300 border border-emerald-950 hover:border-emerald-500/40 transition cursor-pointer">
+            Acadêmico
+          </button>
+          <button type="button" data-filter="pessoal" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-bgSurface text-zinc-300 border border-emerald-950 hover:border-emerald-500/40 transition cursor-pointer">
+            Pessoal
+          </button>
+        </div>
+      </div>
+
+      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- HABILIDADES -->
+    <section id="habilidades" class="py-14 border-t border-emerald-950/80 scroll-mt-16">
+      <div class="space-y-2 mb-8">
+        <span class="font-mono text-xs uppercase tracking-wider text-emerald-400">Habilidades</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">Ferramentas e Idiomas</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 rounded-2xl bg-bgSurface border border-emerald-950/90 p-6">
+          <h3 class="text-sm font-mono uppercase tracking-wider text-emerald-400 mb-4">
+            Habilidades Técnicas
+          </h3>
+          <div class="flex flex-wrap gap-2.5">
+            <span class="px-3.5 py-2 rounded-xl bg-bgElevated border border-emerald-500/25 text-sm font-medium text-white">JavaScript</span>
+            <span class="px-3.5 py-2 rounded-xl bg-bgElevated border border-emerald-500/25 text-sm font-medium text-white">HTML</span>
+            <span class="px-3.5 py-2 rounded-xl bg-bgElevated border border-emerald-500/25 text-sm font-medium text-white">CSS</span>
+            <span class="px-3.5 py-2 rounded-xl bg-bgElevated border border-emerald-500/25 text-sm font-medium text-white">SQL</span>
+            <span class="px-3.5 py-2 rounded-xl bg-bgElevated border border-emerald-900/80 text-sm text-zinc-200">GitHub</span>
+            <span class="px-3.5 py-2 rounded-xl bg-bgElevated border border-emerald-900/80 text-sm text-zinc-200">LaTeX</span>
+            <span class="px-3.5 py-2 rounded-xl bg-bgElevated border border-emerald-900/80 text-sm text-zinc-200">Pacote Office</span>
+            <span class="px-3.5 py-2 rounded-xl bg-bgElevated border border-emerald-900/80 text-sm text-zinc-200">Canva</span>
+            <span class="px-3.5 py-2 rounded-xl bg-bgElevated border border-emerald-900/80 text-sm text-zinc-200">Figma</span>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-bgSurface border border-emerald-950/90 p-6 flex flex-col justify-between">
+          <div>
+            <h3 class="text-sm font-mono uppercase tracking-wider text-emerald-400 mb-4">
+              Idiomas
+            </h3>
+            <ul class="space-y-3">
+              <li class="flex items-center justify-between p-3 rounded-xl bg-bgElevated border border-emerald-950/80">
+                <span class="text-sm font-medium text-white">Português</span>
+                <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300">Nativo</span>
+              </li>
+              <li class="flex items-center justify-between p-3 rounded-xl bg-bgElevated border border-emerald-950/80">
+                <span class="text-sm font-medium text-white">Inglês</span>
+                <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-zinc-800 text-zinc-300">Básico</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato" class="py-14 border-t border-emerald-950/80 scroll-mt-16">
+      <div class="space-y-2 mb-8 text-center max-w-2xl mx-auto">
+        <span class="font-mono text-xs uppercase tracking-wider text-emerald-400">Contato</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">Vamos conversar?</h2>
+        <p class="text-sm sm:text-base text-zinc-400">
+          Estou disponível para oportunidades de estágio e trocas na área de tecnologia. Entre em contato pelos canais abaixo:
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-5xl mx-auto">
+        <a
+          href="https://www.linkedin.com/in/leandra-cardoso-nogueira-237923213"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="p-5 rounded-2xl bg-bgSurface border border-emerald-950/90 hover:border-emerald-500/45 transition group"
+        >
+          <p class="text-xs font-mono text-emerald-400 mb-1">LinkedIn</p>
+          <p class="text-sm font-semibold text-white group-hover:text-emerald-300 transition">
+            /in/leandra-cardoso-nogueira
+          </p>
+        </a>
+
+        <a
+          href="https://github.com/leandra2002cardoso-source"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="p-5 rounded-2xl bg-bgSurface border border-emerald-950/90 hover:border-emerald-500/45 transition group"
+        >
+          <p class="text-xs font-mono text-emerald-400 mb-1">GitHub</p>
+          <p class="text-sm font-semibold text-white group-hover:text-emerald-300 transition break-all">
+            github.com/leandra2002cardoso-source
+          </p>
+        </a>
+
+        <a
+          href="mailto:leandra2002cardoso@gmail.com"
+          class="p-5 rounded-2xl bg-bgSurface border border-emerald-950/90 hover:border-emerald-500/45 transition group"
+        >
+          <p class="text-xs font-mono text-emerald-400 mb-1">E-mail</p>
+          <p class="text-sm font-semibold text-white group-hover:text-emerald-300 transition break-all">
+            leandra2002cardoso@gmail.com
+          </p>
+        </a>
+
+     <a
+          href="https://wa.me/5521995176122?text=Ol%C3%A1%20Leandra!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20com%20voc%C3%AA."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="p-5 rounded-2xl bg-bgSurface border border-emerald-950/90 hover:border-emerald-500/45 transition group"
+        >
+          <p class="text-xs font-mono text-emerald-400 mb-1">Telefone / WhatsApp</p>
+          <p class="text-sm font-semibold text-white group-hover:text-emerald-300 transition">
+            (21) 99517-6122
+          </p>
+        </a>
+        <div class="p-5 rounded-2xl bg-bgSurface border border-emerald-950/90">
+          <p class="text-xs font-mono text-emerald-400 mb-1">Localização</p>
+          <p class="text-sm font-semibold text-white">
+            Campo Grande, RJ
+          </p>
+        </div>
+
+        <button
+          id="contactResumeBtn"
+          type="button"
+          class="p-5 rounded-2xl bg-bgSurface border border-emerald-950/90 hover:border-emerald-500/45 transition text-left cursor-pointer group"
+        >
+          <p class="text-xs font-mono text-emerald-400 mb-1">Currículo</p>
+          <p class="text-sm font-semibold text-white group-hover:text-emerald-300 transition">
+            Visualizar / Salvar PDF
+          </p>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="relative z-10 border-t border-emerald-950/80 py-7 mt-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500">
+      <p>Leandra Cardoso Nogueira · Engenharia de Computação</p>
+      <div class="flex items-center gap-4">
+        <a href="https://github.com/leandra2002cardoso-source" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition">GitHub</a>
+        <a href="https://www.linkedin.com/in/leandra-cardoso-nogueira-237923213" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition">LinkedIn</a>
+        <span class="font-mono text-emerald-500/80">Campo Grande — Rio de Janeiro, RJ</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal de Detalhes do Projeto -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="w-full max-w-xl rounded-2xl bg-bgSurface border border-emerald-500/35 p-6 space-y-4 shadow-2xl">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span id="modalBadge" class="inline-block px-2.5 py-0.5 rounded-md text-xs font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 mb-2"></span>
+          <h3 id="modalTitle" class="text-xl font-bold text-white"></h3>
+          <p id="modalStack" class="text-xs font-mono text-emerald-400 mt-1"></p>
+        </div>
+        <button id="closeProjectModal" type="button" aria-label="Fechar" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <p id="modalDescription" class="text-sm text-zinc-300 leading-relaxed"></p>
+      <ul id="modalHighlights" class="space-y-2 text-xs sm:text-sm text-zinc-400 border-t border-emerald-950/90 pt-4"></ul>
+    </div>
+  </div>
+
+  <!-- Modal Currículo -->
+  <div id="resumeModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-bgSurface border border-emerald-500/35 p-6 sm:p-8 space-y-6 shadow-2xl">
+      <div class="flex items-start justify-between gap-4 border-b border-emerald-950/90 pb-4">
+        <div>
+          <h3 class="text-xl font-bold text-white">Leandra Cardoso Nogueira</h3>
+          <p class="text-xs sm:text-sm text-zinc-400">Campo Grande, RJ · leandra2002cardoso@gmail.com · (21) 99517-6122</p>
+          <p class="text-xs text-emerald-400 mt-1">
+            <a href="https://github.com/leandra2002cardoso-source" target="_blank" rel="noopener noreferrer" class="underline">github.com/leandra2002cardoso-source</a>
+            ·
+            <a href="https://www.linkedin.com/in/leandra-cardoso-nogueira-237923213" target="_blank" rel="noopener noreferrer" class="underline">linkedin.com/in/leandra-cardoso-nogueira</a>
+          </p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="window.print()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-zinc-950 transition cursor-pointer">
+            Imprimir / PDF
+          </button>
+          <button id="closeResumeModal" type="button" aria-label="Fechar currículo" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="space-y-4 text-sm text-zinc-300">
+        <div>
+          <h4 class="font-mono text-xs uppercase text-emerald-400 mb-1">Resumo</h4>
+          <p class="text-zinc-400 leading-relaxed">
+            Estudante de Engenharia de Computação, com conhecimentos em JavaScript, HTML, CSS e SQL desenvolvidos por meio de estudos próprios e disciplinas iniciais do curso. Busco minha primeira oportunidade de estágio. Estou no início da minha trajetória profissional e, apesar da pouca experiência prática, tenho muita disposição para aprender, assumir desafios e evoluir na área.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-mono text-xs uppercase text-emerald-400 mb-1">Educação</h4>
+          <p class="font-semibold text-white">Universidade Estácio de Sá — Maracanã</p>
+          <p class="text-xs text-zinc-400">Engenharia de Computação — 2º Período · Presencial · 2026–2031</p>
+        </div>
+
+        <div>
+          <h4 class="font-mono text-xs uppercase text-emerald-400 mb-1">Projetos</h4>
+          <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-zinc-400">
+            <li><strong class="text-zinc-200">PédiaGames, Enciclopédia de Jogos (JavaScript / HTML / CSS):</strong> Catálogo web com tema escuro, destaques semanais, jogos para PC, barra de pesquisa interativa, links oficiais/Steam e formulário "Sugerir Jogo".</li>
+            <li><strong class="text-zinc-200">Plataforma de Estudos (JavaScript / HTML / CSS):</strong> Quiz preparatório com 3 disciplinas, mínimo de 50 questões de múltipla escolha cada, dicas, escolha de quantidade de questões e ranking por pontuação.</li>
+            <li><strong class="text-zinc-200">Lista de Tarefas (JavaScript):</strong> Aplicação web com adição, edição e remoção de itens e persistência local dos dados.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-mono text-xs uppercase text-emerald-400 mb-1">Habilidades</h4>
+          <p class="text-xs sm:text-sm text-zinc-400"><strong class="text-zinc-200">Técnicas:</strong> JavaScript, HTML, CSS, SQL, GitHub, LaTeX, Pacote Office, Canva, Figma</p>
+          <p class="text-xs sm:text-sm text-zinc-400 mt-1"><strong class="text-zinc-200">Idiomas:</strong> Português (Nativo), Inglês (Básico)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script..js"></script>
+</body>
+</html>

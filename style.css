@@ -1,0 +1,38 @@
+html {
+  scroll-behavior: smooth;
+}
+
+.bg-grid-pattern {
+  background-size: 36px 36px;
+  background-image:
+    linear-gradient(to right, rgba(16, 185, 129, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 185, 129, 0.06) 1px, transparent 1px);
+}
+
+.filter-btn.active {
+  background-color: #10b981;
+  color: #09090b;
+  border-color: #10b981;
+}
+
+@media print {
+  body > *:not(#resumeModal) {
+    display: none !important;
+  }
+
+  #resumeModal {
+    position: static !important;
+    display: block !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+    padding: 0 !important;
+  }
+
+  #resumeModal > div {
+    max-height: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+}
